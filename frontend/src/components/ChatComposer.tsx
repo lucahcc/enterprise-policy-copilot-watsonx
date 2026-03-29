@@ -24,12 +24,15 @@ export function ChatComposer({ onSubmit, isSubmitting }: ChatComposerProps) {
 
   return (
     <section className="panel-surface p-6">
-      <div className="section-kicker">Ask Policy Questions</div>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">Grounded chat over uploaded policy documents</h2>
+      <div className="section-kicker">Question Input</div>
+      <h2 className="mt-2 text-xl font-semibold tracking-tight">Compose a policy question</h2>
       <p className="mt-2 text-sm leading-6 text-slate">
-        Write the question the way an employee would ask it. The system will retrieve supporting passages first and then generate a cited answer with watsonx.
+        Ask about rules, limits, approvals, deadlines, or eligibility. Answers are generated from the indexed corpus.
       </p>
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-5">
+        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate">Suggested prompts</div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
         {sampleQuestions.map((sampleQuestion) => (
           <button
             key={sampleQuestion}
@@ -49,7 +52,7 @@ export function ChatComposer({ onSubmit, isSubmitting }: ChatComposerProps) {
           placeholder="Ask a policy question, for example: What approval is needed before international travel?"
         />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-md text-xs leading-5 text-slate">Best results come from specific questions about rules, thresholds, approval steps, timelines, or eligibility.</div>
+          <div className="max-w-md text-xs leading-5 text-slate">Keep the question focused on one policy rule at a time for the clearest answer.</div>
           <button className="button-primary" type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Asking...' : 'Ask question'}
           </button>

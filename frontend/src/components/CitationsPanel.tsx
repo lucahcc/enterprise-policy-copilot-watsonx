@@ -12,37 +12,40 @@ export function CitationsPanel({ citations, retrievedChunks, showDebug, onToggle
     <aside className="panel-surface aside-sticky h-fit p-6">
       <div className="flex items-center justify-between gap-3 border-b border-line/70 pb-4">
         <div>
-          <div className="section-kicker">Evidence Trail</div>
-          <h2 className="mt-2 text-lg font-semibold">Why the model answered this way</h2>
+          <div className="section-kicker">Evidence</div>
+          <h2 className="mt-2 text-lg font-semibold">Citation browser</h2>
         </div>
-        <label className="flex items-center gap-2 text-sm text-slate">
+        <label className="debug-toggle text-sm text-slate">
           <input type="checkbox" checked={showDebug} onChange={(event) => onToggleDebug(event.target.checked)} />
-          Show retrieval debug
+          Retrieval debug
         </label>
       </div>
 
       <p className="mt-4 text-sm leading-6 text-slate">
-        Each citation is a source snippet retrieved before generation. Use it to verify whether the answer is actually grounded in the uploaded material.
+        Review the supporting source text used to ground the current answer.
       </p>
 
       <div className="mt-5 space-y-4">
         {citations.length === 0 ? (
-          <div className="rounded-2xl bg-mist px-4 py-3 text-sm text-slate">No citations returned yet. Ask a question to inspect the supporting evidence.</div>
+          <div className="citation-empty-state">No citations yet. Ask a question to populate the evidence browser.</div>
         ) : (
           citations.map((citation) => (
-            <div key={`${citation.chunk_id}-${citation.chunk_index}`} className="rounded-2xl border border-line bg-mist/70 p-4">
+            <div key={`${citation.chunk_id}-${citation.chunk_index}`} className="citation-card">
               <div className="flex items-start justify-between gap-3">
-                <div className="text-sm font-semibold text-ink">{citation.filename}</div>
+                <div>
+                  <div className="text-sm font-semibold text-ink">{citation.filename}</div>
+                  <div className="mt-1 text-xs text-slate">Source excerpt</div>
+                </div>
                 <span className="soft-badge">Chunk {citation.chunk_index}</span>
               </div>
-              <div className="mt-3 text-sm leading-6 text-ink">{citation.quote}</div>
+              <div className="mt-3 text-sm leading-7 text-ink">{citation.quote}</div>
             </div>
           ))
         )}
       </div>
 
       {showDebug ? (
-        <div className="mt-6 border-t border-line/70 pt-5">
+        <div className="debug-panel mt-6 border-t border-line/70 pt-5">
           <div className="section-kicker">Retrieved Chunks</div>
           <div className="mt-4 space-y-4">
             {retrievedChunks.map((chunk) => (
