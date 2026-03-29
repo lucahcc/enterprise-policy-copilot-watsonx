@@ -1,0 +1,9 @@
+Onboarding Checklist
+
+1. Create corporate email account and verify multi-factor authentication setup.
+2. Provision laptop, VPN, password manager, and collaboration tools.
+3. Review information security training within the first five business days.
+4. Schedule manager welcome session and team introductions during week one.
+5. Complete HR paperwork, payroll setup, and benefits enrollment by day three.
+6. Request access to policy library, internal wiki, and ticketing tools.
+7. Confirm department-specific training plan before the end of the first month.

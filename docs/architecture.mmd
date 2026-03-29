@@ -1,0 +1,33 @@
+flowchart LR
+    User[User / Admin in React UI] --> DocsPage[/Documents Page/]
+    User --> ChatPage[/Chat Page/]
+
+    DocsPage --> FrontendApi[Typed API Client]
+    ChatPage --> FrontendApi
+
+    FrontendApi --> FastAPI[FastAPI Backend]
+
+    FastAPI --> UploadEndpoint[POST /api/upload]
+    FastAPI --> ListEndpoint[GET /api/documents]
+    FastAPI --> ChatEndpoint[POST /api/chat]
+    FastAPI --> FeedbackEndpoint[POST /api/feedback]
+
+    UploadEndpoint --> Ingestion[Ingestion Service]
+    Ingestion --> UploadStore[(Local Upload Files)]
+    Ingestion --> SQLite[(SQLite)]
+    Ingestion --> Chroma[(Chroma Vector Store)]
+
+    ChatEndpoint --> Rag[RAG Service]
+    Rag --> Chroma
+    Rag --> SQLite
+    Rag --> Provider{LLM Provider}
+    Provider --> Mock[Mock Provider]
+    Provider --> Watsonx[watsonx Provider]
+
+    FeedbackEndpoint --> SQLite
+
+    UploadStore:::storage
+    SQLite:::storage
+    Chroma:::storage
+
+    classDef storage fill:#f5efe0,stroke:#7a6a43,color:#2b2b2b;
