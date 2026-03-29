@@ -51,42 +51,37 @@ export function DocumentsPage() {
   const latestUpdated = documents[0]?.uploaded_at ?? null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
-        title="Knowledge Base"
-        subtitle="Manage the indexed policy documents used for retrieval."
-        actions={
-          <>
-            <span className="soft-badge">Recommended flow: upload a file, then ask a question.</span>
-          </>
-        }
+        title="Documents"
+        subtitle="Manage the indexed policy corpus."
       />
 
       <section className="stats-grid">
-        <MetricCard label="Documents" value={String(documents.length)} detail="Indexed files in this workspace" />
-        <MetricCard label="Chunks" value={String(totalChunks)} detail="Retrieval units available to search" />
+        <MetricCard label="Documents" value={String(documents.length)} detail="Indexed files" />
+        <MetricCard label="Chunks" value={String(totalChunks)} detail="Retrieval units" />
         <MetricCard
-          label="Corpus"
+          label="Status"
           value={documents.length === 0 ? 'Empty' : 'Ready'}
-          detail={latestUpdated ? `Last updated ${formatDate(latestUpdated)}` : 'Upload a file to initialize the corpus'}
+          detail={latestUpdated ? `Updated ${formatDate(latestUpdated)}` : 'Upload a file to begin'}
         />
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
+      <section className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)]">
         <DocumentsUploadCard onUpload={handleUpload} isUploading={isUploading} />
         <IngestionInfoCard />
       </section>
 
-      {error ? <StatusMessage title="Document workflow error" detail={error} tone="error" /> : null}
+      {error ? <StatusMessage title="Error" detail={error} tone="error" /> : null}
       {successMessage ? <StatusMessage title={successMessage} tone="success" /> : null}
 
       {isLoading ? (
-        <StatusMessage title="Loading documents" detail="Fetching the indexed policy corpus." />
+        <StatusMessage title="Loading documents\u2026" />
       ) : documents.length === 0 ? (
         <EmptyState
-          eyebrow="Knowledge Base"
-          title="No indexed documents yet"
-          detail="Upload a TXT or Markdown file to create the retrieval corpus used by the assistant. Once a document is indexed, it will appear here with file metadata and chunk counts."
+          eyebrow="Documents"
+          title="No documents yet"
+          detail="Upload a TXT or Markdown file to build the retrieval corpus. Indexed documents will appear here."
         />
       ) : (
         <DocumentsTable documents={documents} />
@@ -97,14 +92,14 @@ export function DocumentsPage() {
 
 function IngestionInfoCard() {
   return (
-    <section className="panel-surface p-6">
+    <section className="panel-surface p-5">
       <div className="section-kicker">How It Works</div>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight">Ingestion</h2>
-      <p className="mt-2 text-sm leading-6 text-slate">Files are stored, chunked, and indexed for retrieval.</p>
-      <div className="mt-5 space-y-4">
-        <InfoStep index="01" title="Upload" detail="Add a policy document to the workspace." />
-        <InfoStep index="02" title="Chunk" detail="The backend splits long text into retrieval-friendly passages." />
-        <InfoStep index="03" title="Index" detail="Indexed chunks become available to the assistant for evidence-backed answers." />
+      <h2 className="mt-1.5 text-lg font-semibold tracking-tight">Ingestion</h2>
+      <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">Files are chunked and indexed for retrieval.</p>
+      <div className="mt-4 space-y-3">
+        <InfoStep index="1" title="Upload" detail="Add a policy document." />
+        <InfoStep index="2" title="Chunk" detail="Split into retrieval-friendly passages." />
+        <InfoStep index="3" title="Index" detail="Available for evidence-backed answers." />
       </div>
     </section>
   );

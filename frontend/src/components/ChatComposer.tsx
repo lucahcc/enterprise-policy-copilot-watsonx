@@ -23,20 +23,16 @@ export function ChatComposer({ onSubmit, isSubmitting }: ChatComposerProps) {
   }
 
   return (
-    <section className="panel-surface p-6">
-      <div className="section-kicker">Question Input</div>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight">Compose a policy question</h2>
-      <p className="mt-2 text-sm leading-6 text-slate">
-        Ask about rules, limits, approvals, deadlines, or eligibility.
-      </p>
-      <div className="mt-5">
-        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate">Suggested prompts</div>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+    <section className="panel-surface p-5" aria-label="Chat composer">
+      <div className="section-kicker">Chat</div>
+      <h2 className="mt-1.5 text-lg font-semibold tracking-tight">Ask a question</h2>
+      <p className="mt-1 text-sm text-[var(--muted)]">Pick a suggestion or type your own.</p>
+      <div className="mt-3 flex flex-wrap gap-1.5" role="list" aria-label="Suggested questions">
         {sampleQuestions.map((sampleQuestion) => (
           <button
             key={sampleQuestion}
-            className="soft-badge transition hover:bg-mist hover:text-ink"
+            className="prompt-chip"
+            role="listitem"
             type="button"
             onClick={() => setQuestion(sampleQuestion)}
           >
@@ -44,17 +40,20 @@ export function ChatComposer({ onSubmit, isSubmitting }: ChatComposerProps) {
           </button>
         ))}
       </div>
-      <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
+      <form className="mt-4 space-y-3" onSubmit={handleSubmit}>
+        <label className="sr-only" htmlFor="chat-input">Your question</label>
         <textarea
-          className="field-base min-h-36 resize-y"
+          id="chat-input"
+          className="field-base"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder="Ask a policy question, for example: What approval is needed before international travel?"
+          placeholder="e.g. What approval is needed for international travel?"
         />
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-md text-xs leading-5 text-slate">Keep the question focused on one policy rule at a time for the clearest answer.</div>
-          <button className="button-primary" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Asking...' : 'Ask question'}
+        <div className="flex items-center justify-end">
+          <button className="button-primary" type="submit" disabled={isSubmitting || !question.trim()}>
+            {isSubmitting ? (
+              <><span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />Asking\u2026</>
+            ) : 'Ask'}
           </button>
         </div>
       </form>

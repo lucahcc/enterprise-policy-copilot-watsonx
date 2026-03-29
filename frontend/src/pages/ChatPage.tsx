@@ -29,28 +29,23 @@ export function ChatPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
         title="Ask the Assistant"
-        subtitle="Ask questions against the indexed policy corpus."
-        actions={
-          <>
-            <span className="soft-badge">Recommended flow: ask one focused policy question at a time.</span>
-          </>
-        }
+        subtitle="Query the indexed policy corpus."
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(340px,0.8fr)]">
-        <div className="space-y-6">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,0.8fr)]">
+        <div className="space-y-5">
           <ChatComposer onSubmit={handleSubmit} isSubmitting={isSubmitting} />
-          {error ? <StatusMessage title="Chat request error" detail={error} tone="error" /> : null}
+          {error ? <StatusMessage title="Request failed" detail={error} tone="error" /> : null}
           {response ? (
             <ChatAnswerCard response={response} />
           ) : (
             <EmptyState
-              eyebrow="Ready For A Demo"
-              title="Ask your first policy question"
-              detail="Use the chat composer to ask about reimbursement limits, approval rules, deadlines, or eligibility conditions. When the response comes back, this section will show the generated answer and quality flags while the right column shows the supporting evidence."
+              eyebrow="Ready"
+              title="Ask a policy question"
+              detail="Type a question about reimbursement limits, approval rules, or eligibility. The answer and supporting evidence will appear here."
             />
           )}
         </div>

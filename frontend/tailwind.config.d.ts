@@ -11,9 +11,6 @@ declare const _default: {
                 sand: string;
                 danger: string;
             };
-            boxShadow: {
-                panel: string;
-            };
             fontFamily: {
                 sans: [string, string, string, string, string];
             };

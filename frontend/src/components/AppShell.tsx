@@ -4,6 +4,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import type { AppRole } from '../lib/types';
 
 const roleOptions: AppRole[] = ['user', 'admin'];
+const roleLabels: Record<AppRole, string> = { user: 'User', admin: 'Admin' };
 const storageKey = 'enterprise-policy-role';
 
 function getInitialRole(): AppRole {
@@ -24,25 +25,25 @@ export function AppShell() {
         <div className="top-nav-inner">
           <div className="top-nav-brand">
             <div className="top-nav-title">Enterprise Policy Copilot</div>
-            <div className="top-nav-subtitle">Grounded policy answers with citations</div>
+            <div className="top-nav-subtitle">Grounded answers with citations</div>
           </div>
 
-          <nav className="top-nav-links">
-            <NavItem to="/documents" label="Knowledge Base" />
+          <nav className="top-nav-links" aria-label="Main navigation">
+            <NavItem to="/documents" label="Documents" />
             <NavItem to="/chat" label="Ask" />
           </nav>
 
           <div className="top-nav-right">
             <label className="top-nav-select">
-              <span className="text-slate">View mode</span>
+              <span className="text-[var(--muted)]">Mode</span>
               <select
-                className="bg-transparent font-medium outline-none"
+                className="bg-transparent font-medium outline-none cursor-pointer"
                 value={role}
                 onChange={(event) => setRole(event.target.value as AppRole)}
               >
                 {roleOptions.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {roleLabels[option]}
                   </option>
                 ))}
               </select>
@@ -52,7 +53,7 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8" id="main-content">
         <Outlet />
       </main>
     </div>
@@ -65,8 +66,10 @@ function NavItem({ label, to }: { label: string; to: string }) {
       to={to}
       className={({ isActive }) =>
         [
-          'rounded-full px-4 py-2 text-sm font-medium transition',
-          isActive ? 'bg-ink text-white shadow-sm' : 'text-slate hover:bg-mist hover:text-ink',
+          'rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium transition-colors',
+          isActive
+            ? 'bg-[var(--ink)] text-white'
+            : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel-soft)]',
         ].join(' ')
       }
     >

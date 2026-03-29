@@ -5,19 +5,19 @@ interface StatusMessageProps {
 }
 
 const toneStyles: Record<NonNullable<StatusMessageProps['tone']>, string> = {
-  info: 'border-line bg-white text-ink shadow-sm',
-  error: 'border-danger/20 bg-red-50 text-danger shadow-sm',
-  success: 'border-accent/20 bg-emerald-50 text-accent shadow-sm',
+  info: 'border-[var(--border)] bg-white/80 text-[var(--ink)]',
+  error: 'border-[var(--danger)]/12 bg-[var(--danger-bg)] text-[var(--danger)]',
+  success: 'border-[var(--accent)]/12 bg-[var(--success-bg)] text-[var(--accent)]',
 };
 
 export function StatusMessage({ title, tone = 'info', detail }: StatusMessageProps) {
   return (
-    <div className={`rounded-3xl border px-5 py-4 ${toneStyles[tone]}`}>
+    <div className={`rounded-lg border px-4 py-2.5 ${toneStyles[tone]}`} role="status">
       <div className="flex items-center gap-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-current opacity-70" />
-        <div className="text-sm font-semibold">{title}</div>
+        <span className="h-1.5 w-1.5 rounded-full bg-current opacity-50" aria-hidden="true" />
+        <div className="text-sm font-medium">{title}</div>
       </div>
-      {detail ? <div className="mt-2 text-sm leading-6 opacity-80">{detail}</div> : null}
+      {detail ? <div className="mt-1 pl-3.5 text-sm leading-relaxed opacity-70">{detail}</div> : null}
     </div>
   );
 }
