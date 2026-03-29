@@ -35,8 +35,7 @@ export function ChatPage() {
         subtitle="Ask questions against the indexed policy corpus."
         actions={
           <>
-            <span className="soft-badge">watsonx live</span>
-            <span className="soft-badge">Citations visible</span>
+            <span className="soft-badge">Recommended flow: ask one focused policy question at a time.</span>
           </>
         }
       />

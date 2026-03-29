@@ -57,8 +57,7 @@ export function DocumentsPage() {
         subtitle="Manage the indexed policy documents used for retrieval."
         actions={
           <>
-            <span className="soft-badge">TXT / Markdown</span>
-            <span className="soft-badge">Retrieval ready</span>
+            <span className="soft-badge">Recommended flow: upload a file, then ask a question.</span>
           </>
         }
       />
@@ -100,7 +99,8 @@ function IngestionInfoCard() {
   return (
     <section className="panel-surface p-6">
       <div className="section-kicker">How It Works</div>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight">Ingestion flow</h2>
+      <h2 className="mt-2 text-xl font-semibold tracking-tight">Ingestion</h2>
+      <p className="mt-2 text-sm leading-6 text-slate">Files are stored, chunked, and indexed for retrieval.</p>
       <div className="mt-5 space-y-4">
         <InfoStep index="01" title="Upload" detail="Add a policy document to the workspace." />
         <InfoStep index="02" title="Chunk" detail="The backend splits long text into retrieval-friendly passages." />

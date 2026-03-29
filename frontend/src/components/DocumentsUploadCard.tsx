@@ -54,7 +54,7 @@ export function DocumentsUploadCard({ onUpload, isUploading }: DocumentsUploadCa
           <div className="section-kicker">Upload</div>
           <h2 className="mt-2 text-xl font-semibold tracking-tight">Add documents to the corpus</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate">
-            Drag files in or browse manually. Supported formats: TXT and Markdown.
+            Drag files in or browse manually.
           </p>
         </div>
       </div>
@@ -70,7 +70,7 @@ export function DocumentsUploadCard({ onUpload, isUploading }: DocumentsUploadCa
             <div>
               <div className="text-lg font-semibold text-ink">Drop a document here</div>
               <div className="mt-2 max-w-xl text-sm leading-6 text-slate">
-                Use this panel to add policy handbooks, SOPs, and internal reference material to the retrieval layer.
+                Supported formats: TXT and Markdown.
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="soft-badge">TXT</span>

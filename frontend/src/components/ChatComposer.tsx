@@ -27,7 +27,7 @@ export function ChatComposer({ onSubmit, isSubmitting }: ChatComposerProps) {
       <div className="section-kicker">Question Input</div>
       <h2 className="mt-2 text-xl font-semibold tracking-tight">Compose a policy question</h2>
       <p className="mt-2 text-sm leading-6 text-slate">
-        Ask about rules, limits, approvals, deadlines, or eligibility. Answers are generated from the indexed corpus.
+        Ask about rules, limits, approvals, deadlines, or eligibility.
       </p>
       <div className="mt-5">
         <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate">Suggested prompts</div>

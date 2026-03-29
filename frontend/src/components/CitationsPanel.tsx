@@ -47,20 +47,23 @@ export function CitationsPanel({ citations, retrievedChunks, showDebug, onToggle
       {showDebug ? (
         <div className="debug-panel mt-6 border-t border-line/70 pt-5">
           <div className="section-kicker">Retrieved Chunks</div>
-          <div className="mt-4 space-y-4">
-            {retrievedChunks.map((chunk) => (
-              <div key={chunk.chroma_id} className="rounded-2xl border border-dashed border-line p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="text-sm font-semibold text-ink">{chunk.filename}</div>
-                  <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-ink">
-                    score {chunk.score.toFixed(4)}
-                  </span>
+          <details className="mt-4">
+            <summary className="cursor-pointer select-none text-sm font-medium text-slate">Show retrieved chunks</summary>
+            <div className="mt-4 space-y-4">
+              {retrievedChunks.map((chunk) => (
+                <div key={chunk.chroma_id} className="rounded-2xl border border-dashed border-line p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="text-sm font-semibold text-ink">{chunk.filename}</div>
+                    <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-ink">
+                      score {chunk.score.toFixed(4)}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs text-slate">Chunk {chunk.chunk_index}</div>
+                  <div className="mt-3 whitespace-pre-wrap text-sm leading-6 text-ink">{chunk.content}</div>
                 </div>
-                <div className="mt-1 text-xs text-slate">Chunk {chunk.chunk_index}</div>
-                <div className="mt-3 whitespace-pre-wrap text-sm leading-6 text-ink">{chunk.content}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </details>
         </div>
       ) : null}
     </aside>

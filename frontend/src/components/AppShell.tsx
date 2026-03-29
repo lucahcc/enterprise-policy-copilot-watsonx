@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 
 import type { AppRole } from '../lib/types';
 
@@ -52,53 +52,9 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <section className="hero-minimal panel-surface">
-          <div className="hero-minimal-copy">
-            <div className="section-kicker">Policy QA Demo</div>
-            <h1 className="hero-title">Grounded answers over your internal policy corpus.</h1>
-            <p className="hero-subtitle">
-              Upload policy files, retrieve supporting passages, and ask the assistant for cited answers backed by the indexed knowledge base.
-            </p>
-            <div className="hero-actions">
-              <Link className="button-primary" to="/documents">
-                Knowledge Base
-              </Link>
-              <Link className="button-secondary" to="/chat">
-                Ask the Assistant
-              </Link>
-            </div>
-          </div>
-
-          <div className="preview-card">
-            <div className="preview-card-header">
-              <div>
-                <div className="preview-card-title">Workspace Preview</div>
-                <div className="preview-card-subtitle">Compact product snapshot</div>
-              </div>
-              <span className="soft-badge">Live</span>
-            </div>
-
-            <div className="preview-list">
-              <PreviewRow label="Corpus" value="Indexed documents ready" />
-              <PreviewRow label="Answers" value="Generated with citations" />
-              <PreviewRow label="Evidence" value="Retrieved chunks visible" />
-              <PreviewRow label="Mode" value={role === 'admin' ? 'Admin view' : 'User view'} />
-            </div>
-          </div>
-        </section>
-
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <Outlet />
       </main>
-    </div>
-  );
-}
-
-function PreviewRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="preview-row">
-      <div className="preview-row-label">{label}</div>
-      <div className="preview-row-value">{value}</div>
     </div>
   );
 }

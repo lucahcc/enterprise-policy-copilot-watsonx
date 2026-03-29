@@ -28,7 +28,10 @@ export function DocumentsTable({ documents }: DocumentsTableProps) {
               <tr key={document.id} className="align-top transition hover:bg-mist/35">
                 <td className="px-6 py-4">
                   <div className="font-medium text-ink">{document.filename}</div>
-                  <div className="table-meta mt-1">Stored at {document.stored_path}</div>
+                  <details className="mt-2 text-xs text-slate">
+                    <summary className="cursor-pointer select-none">Path</summary>
+                    <div className="table-meta mt-2">{document.stored_path}</div>
+                  </details>
                 </td>
                 <td className="px-6 py-4 text-slate">
                   <span className="soft-badge">{formatType(document.content_type)}</span>

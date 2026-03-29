@@ -43,24 +43,27 @@ export function ChatAnswerCard({ response }: ChatAnswerCardProps) {
 
         <div className="subsection-card">
           <div className="subsection-label">Model</div>
-          <dl className="meta-list mt-3">
-            <div className="meta-row">
-              <dt>Provider</dt>
-              <dd>{provider}</dd>
-            </div>
-            <div className="meta-row">
-              <dt>Model</dt>
-              <dd>{response.model_id}</dd>
-            </div>
-            <div className="meta-row">
-              <dt>Latency</dt>
-              <dd>{response.latency_ms} ms</dd>
-            </div>
-            <div className="meta-row">
-              <dt>Prompt</dt>
-              <dd>{response.prompt_version}</dd>
-            </div>
-          </dl>
+          <details className="mt-3">
+            <summary className="cursor-pointer select-none text-sm font-medium text-slate">Show metadata</summary>
+            <dl className="meta-list mt-3">
+              <div className="meta-row">
+                <dt>Provider</dt>
+                <dd>{provider}</dd>
+              </div>
+              <div className="meta-row">
+                <dt>Model</dt>
+                <dd>{response.model_id}</dd>
+              </div>
+              <div className="meta-row">
+                <dt>Latency</dt>
+                <dd>{response.latency_ms} ms</dd>
+              </div>
+              <div className="meta-row">
+                <dt>Prompt</dt>
+                <dd>{response.prompt_version}</dd>
+              </div>
+            </dl>
+          </details>
         </div>
       </div>
 
